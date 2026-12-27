@@ -9,7 +9,7 @@ import {
   X,
   Sparkles,
 } from "lucide-react";
-import "./App.css";
+import "../App.css";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
