@@ -1,0 +1,343 @@
+
+.sessions-page {
+  min-height: 100vh;
+  background: #080d19;
+  color: #f3f6ff;
+}
+
+.sessions-header {
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sessions-back,
+.sessions-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.sessions-back {
+  color: #aab8d0;
+}
+
+.sessions-back:hover {
+  color: #70e4d2;
+}
+
+.sessions-brand {
+  color: #f3f6ff;
+  font-size: 1.15rem;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.sessions-brand svg {
+  color: #70e4d2;
+}
+
+.sessions-main {
+  width: min(1150px, 88%);
+  margin: 0 auto;
+  padding: 60px 0;
+}
+
+.sessions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.sessions-eyebrow {
+  color: #70e4d2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.sessions-heading h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: -1.5px;
+  margin: 12px 0;
+}
+
+.sessions-heading p,
+.sessions-section-heading p {
+  color: #9aaac2;
+  line-height: 1.7;
+}
+
+.book-session-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #70e4d2, #82aaff);
+  color: #07111e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.book-session-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.session-notice {
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(103, 224, 207, 0.3);
+  border-radius: 10px;
+  background: rgba(103, 224, 207, 0.08);
+  color: #70e4d2;
+}
+
+.session-form {
+  display: grid;
+  gap: 13px;
+  padding: 28px;
+  margin-bottom: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: #111d2e;
+}
+
+.session-form h2 {
+  font-family: "Space Grotesk", sans-serif;
+  margin-bottom: 8px;
+}
+
+.session-form label {
+  color: #b9c7dc;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.session-form input,
+.session-form textarea,
+.session-form select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  outline: none;
+  background: #0b1422;
+  color: #f3f6ff;
+  font: inherit;
+}
+
+.session-form input:focus,
+.session-form textarea:focus,
+.session-form select:focus {
+  border-color: #70e4d2;
+}
+
+.session-form textarea {
+  resize: vertical;
+}
+
+.session-form input::placeholder,
+.session-form textarea::placeholder {
+  color: #71819b;
+}
+
+.session-form .book-session-button {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.sessions-section-heading {
+  margin-bottom: 22px;
+}
+
+.sessions-section-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.55rem;
+  margin-bottom: 5px;
+}
+
+.sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.session-card {
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #142438, #0e1929);
+}
+
+.session-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.session-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(103, 224, 207, 0.12);
+  color: #70e4d2;
+}
+
+.session-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: rgba(130, 170, 255, 0.1);
+  color: #82aaff;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.session-status.accepted,
+.session-status.completed {
+  background: rgba(103, 224, 207, 0.1);
+  color: #70e4d2;
+}
+
+.session-status.cancelled {
+  background: rgba(255, 120, 120, 0.1);
+  color: #ff9999;
+}
+
+.session-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.session-skill {
+  color: #70e4d2;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.session-description {
+  color: #aab8d0;
+  line-height: 1.6;
+  font-size: 0.9rem;
+  min-height: 45px;
+}
+
+.session-details {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0;
+  margin-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.session-details span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #aab8d0;
+  font-size: 0.85rem;
+}
+
+.session-details svg {
+  color: #70e4d2;
+  flex-shrink: 0;
+}
+
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.session-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.accept-session-button,
+.complete-session-button {
+  border: 1px solid rgba(103, 224, 207, 0.35);
+  background: rgba(103, 224, 207, 0.1);
+  color: #70e4d2;
+}
+
+.cancel-session-button {
+  border: 1px solid rgba(255, 120, 120, 0.25);
+  background: rgba(255, 120, 120, 0.08);
+  color: #ff9999;
+}
+
+.sessions-empty {
+  padding: 55px 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: #101a2a;
+  color: #9aaac2;
+}
+
+.sessions-empty svg {
+  color: #70e4d2;
+  margin-bottom: 14px;
+}
+
+.sessions-empty h3 {
+  color: #f3f6ff;
+  margin-bottom: 9px;
+}
+
+.session-error button {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #70e4d2;
+  color: #07111e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .sessions-main {
+    width: 90%;
+    padding: 40px 0;
+  }
+
+  .sessions-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sessions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sessions-header {
+    padding: 0 5%;
+  }
+}

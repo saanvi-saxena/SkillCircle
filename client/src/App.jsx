@@ -4,6 +4,7 @@ import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import DiscoverSkills from "./pages/DiscoverSkills";
 import Projects from "./pages/Projects";
+import Sessions from "./pages/Sessions";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <Route path="/skills" element={<DiscoverSkills />} />
       <Route path="/projects" element={<Projects />} />
       <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="/sessions" element={<Sessions />} />
     </Routes>
   );
 }
