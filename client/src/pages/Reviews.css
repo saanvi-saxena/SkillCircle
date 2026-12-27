@@ -318,3 +318,39 @@
     flex-direction: column;
   }
 }
+
+/* Reviews I've Written section */
+.reviews-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reviews-section h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.4rem;
+}
+
+.reviews-section > p {
+  margin: 0 0 0.8rem;
+  opacity: 0.75;
+  line-height: 1.4;
+}
+
+.reviews-section .received-reviews-grid {
+  margin-top: 0.8rem;
+}
+
+.reviews-section .received-review-card {
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+.reviews-section .received-review-top {
+  margin-bottom: 0.5rem;
+}
+
+.reviews-section .review-session-name {
+  display: inline-block;
+  margin-top: 0.4rem;
+}

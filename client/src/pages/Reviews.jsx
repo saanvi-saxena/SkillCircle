@@ -21,6 +21,7 @@ function Reviews() {
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [selectedSession, setSelectedSession] = useState("");
+  const [writtenReviews, setWrittenReviews] = useState([]);
 
   const currentUser = JSON.parse(
     localStorage.getItem("skillcircle_user") || "{}"
@@ -33,10 +34,11 @@ function Reviews() {
       setLoading(true);
       setError("");
 
-      const [sessionResponse, reviewResponse] =
+      const [sessionResponse, reviewResponse, writtenResponse] =
         await Promise.all([
-          API.get("/sessions/my-sessions"),
-          API.get(`/reviews/${userId}`),
+            API.get("/sessions/my-sessions"),
+            API.get(`/reviews/${userId}`),
+            API.get("/reviews/my-written"),
         ]);
 
       setSessions(
@@ -50,6 +52,11 @@ function Reviews() {
           reviewResponse.data.data ||
           []
       );
+
+      setWrittenReviews(
+        writtenResponse.data.reviews || []
+        );
+
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -324,6 +331,48 @@ function Reviews() {
                   </div>
 
                   <p>{review.comment || "Great session!"}</p>
+
+                  <span className="review-session-name">
+                    {review.session?.title || "Learning Session"}
+                  </span>
+                </article>
+              ))}
+            </div>
+            )}
+        </section>
+
+        {/* Reviews I've Written */}
+        <section className="reviews-section">
+          <h2>Reviews I've Written</h2>
+          <p>Feedback you have shared with other students.</p>
+
+          {writtenReviews.length === 0 ? (
+            <div className="reviews-empty">
+              <Star size={35} />
+              <h3>You haven't written any reviews yet</h3>
+              <p>
+                Reviews you submit after completed sessions will appear here.
+              </p>
+            </div>
+          ) : (
+            <div className="received-reviews-grid">
+              {writtenReviews.map((review) => (
+                <article
+                  className="received-review-card"
+                  key={review._id}
+                >
+                  <div className="received-review-top">
+                    <strong>
+                      {review.reviewee?.name || "Teacher"}
+                    </strong>
+
+                    <span className="review-stars">
+                      {"★".repeat(review.rating)}
+                      {"☆".repeat(5 - review.rating)}
+                    </span>
+                  </div>
+
+                  <p>{review.comment || "No written feedback."}</p>
 
                   <span className="review-session-name">
                     {review.session?.title || "Learning Session"}
