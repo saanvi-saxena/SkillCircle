@@ -1,3 +1,4 @@
+
 import Review from "../models/Review.js";
 import Session from "../models/Session.js";
 
@@ -36,7 +37,8 @@ export const createReview = async (req, res) => {
       });
     }
 
-    const isStudent = session.student.toString() === req.user._id.toString();
+    const isStudent =
+      session.student.toString() === req.user._id.toString();
 
     if (!isStudent) {
       return res.status(403).json({
@@ -75,7 +77,7 @@ export const createReview = async (req, res) => {
   }
 };
 
-// Get reviews for a particular user
+// Get reviews received by a particular user
 export const getUserReviews = async (req, res) => {
   try {
     const reviews = await Review.find({
@@ -105,6 +107,31 @@ export const getUserReviews = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Server error while fetching reviews",
+    });
+  }
+};
+
+// Get reviews written by the logged-in student
+export const getMyWrittenReviews = async (req, res) => {
+  try {
+    const reviews = await Review.find({
+      reviewer: req.user._id,
+    })
+      .populate("reviewee", "name")
+      .populate("session", "title skill")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      totalReviews: reviews.length,
+      reviews,
+    });
+  } catch (error) {
+    console.error("Get written reviews error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Server error while fetching written reviews",
     });
   }
 };
