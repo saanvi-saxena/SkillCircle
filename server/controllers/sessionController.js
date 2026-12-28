@@ -1,5 +1,6 @@
 import Session from "../models/Session.js";
 import User from "../models/user.js";
+import Notification from "../models/Notification.js";
 
 // Book a learning session
 export const bookSession = async (req, res) => {
@@ -52,6 +53,18 @@ export const bookSession = async (req, res) => {
       scheduledAt,
       duration: duration || 60,
     });
+
+    try {
+      await Notification.create({
+        recipient: teacher,
+        sender: req.user._id,
+        type: "session_booked",
+        message: `You have a new session booking request for ${title}.`,
+        relatedSession: session._id,
+      });
+    } catch (notificationError) {
+      console.error("Booking notification error:", notificationError.message);
+    }
 
     res.status(201).json({
       success: true,
@@ -136,8 +149,47 @@ export const updateSessionStatus = async (req, res) => {
       });
     }
 
-    session.status = status;
-    await session.save();
+    const previousStatus = session.status;
+
+session.status = status;
+await session.save();
+
+if (previousStatus !== status) {
+  let recipient = null;
+  let notificationType = null;
+  let message = "";
+
+  if (status === "accepted") {
+    recipient = session.student;
+    notificationType = "session_accepted";
+    message = `Your session "${session.title}" has been accepted.`;
+  } else if (status === "completed") {
+    recipient = session.student;
+    notificationType = "session_completed";
+    message = `Your session "${session.title}" has been marked as completed.`;
+  } else if (status === "cancelled") {
+    recipient = isTeacher ? session.student : session.teacher;
+    notificationType = "session_cancelled";
+    message = `Your session "${session.title}" has been cancelled.`;
+  }
+
+  if (recipient && notificationType) {
+    try {
+      await Notification.create({
+        recipient,
+        sender: req.user._id,
+        type: notificationType,
+        message,
+        relatedSession: session._id,
+      });
+    } catch (notificationError) {
+      console.error(
+        "Session status notification error:",
+        notificationError.message
+      );
+    }
+  }
+}
 
     res.status(200).json({
       success: true,

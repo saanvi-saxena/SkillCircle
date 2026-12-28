@@ -22,6 +22,7 @@ const notificationSchema = new mongoose.Schema(
         "session_accepted",
         "session_rejected",
         "session_completed",
+        "session_cancelled",
         "new_review",
       ],
       required: true,

@@ -1,6 +1,7 @@
 
 import Review from "../models/Review.js";
 import Session from "../models/Session.js";
+import Notification from "../models/Notification.js";
 
 // Create a review after a completed session
 export const createReview = async (req, res) => {
@@ -54,6 +55,21 @@ export const createReview = async (req, res) => {
       rating,
       comment,
     });
+
+    try {
+      await Notification.create({
+        recipient: session.teacher,
+        sender: req.user._id,
+        type: "new_review",
+        message: `You received a new ${rating}-star review for "${session.title}".`,
+        relatedSession: session._id,
+      });
+    } catch (notificationError) {
+      console.error(
+        "Review notification error:",
+        notificationError.message
+      );
+    }
 
     res.status(201).json({
       success: true,
