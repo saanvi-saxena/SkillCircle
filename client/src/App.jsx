@@ -6,6 +6,7 @@ import DiscoverSkills from "./pages/DiscoverSkills";
 import Projects from "./pages/Projects";
 import Sessions from "./pages/Sessions";
 import Reviews from "./pages/Reviews";
+import Notifications from "./pages/Notifications";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       <Route path="*" element={<Navigate to="/" replace />} />
       <Route path="/sessions" element={<Sessions />} />
       <Route path="/reviews" element={<Reviews />} />
+      <Route path="/notifications" element={<Notifications />} />
     </Routes>
   );
 }
